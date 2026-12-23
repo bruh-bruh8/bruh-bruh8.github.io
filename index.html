@@ -1,25 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>orange</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <header>
-        <div class="guy">orange</div>
-        <nav>
-            <ul>
-                <li><a href="https://github.com/bruh-bruh8/Shitass" target="_blank">Shitass</a></li>
-            </ul>
-        </nav>
-    </header>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Collisions</title>
+    <meta
+      name="claude:search"
+      content="A small chain reaction roguelite in the browser. Click to drop a circle, let bouncing circles stick to it, beat the target score and pick an upgrade."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header id="wallet"></header>
     <main>
-        <section id="coming-soon">
-            <h2>coming soon...</h2>
-        </section>
+      <aside class="panel">
+        <div id="round" class="big"></div>
+        <div id="score"></div>
+        <div id="bar"><i></i></div>
+        <div id="clicks"></div>
+        <p id="help">
+          Click to drop a circle. Anything that hits a stuck circle sticks too.
+          Gold circles raise the multiplier, and multiballs (marked +) release
+          extra circles. Your placements refill whenever no chain is active.
+        </p>
+      </aside>
+      <div id="stage">
+        <canvas
+          id="c"
+          width="600"
+          height="600"
+          aria-label="Game field: click to place a circle"
+        ></canvas>
+        <div id="menu"></div>
+      </div>
+      <aside class="panel">
+        <strong>Upgrades this run</strong>
+        <div id="owned"></div>
+        <div id="saved"></div>
+        <button id="home">Home</button>
+        <button id="reset">Reset save</button>
+      </aside>
     </main>
-</body>
+    <script src="game.js"></script>
+  </body>
 </html>
