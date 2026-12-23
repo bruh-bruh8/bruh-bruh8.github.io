@@ -1,0 +1,268 @@
+:root {
+  box-sizing: border-box;
+  --bg: #e9eef6;
+  --field: #17224a;
+  --ink: #17224a;
+  --card: #fff;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0c1126;
+    --ink: #e9eef6;
+    --card: #202c59;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0c1126;
+  --ink: #e9eef6;
+  --card: #202c59;
+}
+* {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
+}
+main {
+  width: min(100% - 24px, 600px, 82vh);
+  min-width: 280px;
+  margin: 0 auto;
+  padding: 12px 0;
+}
+#hud {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+#stage {
+  position: relative;
+}
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--field);
+  border-radius: 12px;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+#menu {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: safe center;
+  overflow: auto;
+  gap: 6px;
+  padding: 4%;
+  background: #0c1126d9;
+  border-radius: 12px;
+  color: #fff;
+  text-align: center;
+}
+button {
+  flex: none;
+  font: inherit;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+h2 {
+  margin: 0;
+}
+main {
+  width: auto;
+  max-width: 1160px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(180px, 1fr) min(600px, calc(100vh - 76px), 100%) minmax(
+      180px,
+      1fr
+    );
+  align-content: center;
+  align-items: stretch;
+}
+html,
+body {
+  height: 100%;
+}
+#stage {
+  align-self: center;
+}
+.panel {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.panel p {
+  margin: auto 0 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.big {
+  font-size: 22px;
+  font-weight: 700;
+}
+#bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg);
+  overflow: hidden;
+}
+#bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #ffc933;
+}
+#owned {
+  white-space: pre-line;
+}
+#saved {
+  margin-top: auto;
+  white-space: pre-line;
+}
+#reset {
+  background: var(--bg);
+}
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 600px);
+    justify-content: center;
+  }
+  #stage {
+    order: -1;
+  }
+}
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: auto;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 0;
+  padding: 24px 16px;
+  text-align: center;
+}
+.sheet {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+h3 {
+  margin: 12px 0 8px;
+}
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.stats div {
+  background: var(--card);
+  border-radius: 8px;
+  padding: 8px 16px;
+  display: flex;
+  flex-direction: column;
+}
+.stats b {
+  font-size: 22px;
+}
+.grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 14px;
+  border: 2px solid transparent;
+}
+.card:hover:enabled {
+  border-color: #ffc933;
+}
+.card:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.card span {
+  font-size: 14px;
+}
+.card em {
+  margin-top: auto;
+  font-size: 13px;
+}
+.go {
+  align-self: center;
+  padding: 12px 32px;
+  background: #ffc933;
+  color: #17224a;
+  font-weight: 700;
+}
+
+#home {
+  background: var(--bg);
+}
+[hidden] {
+  display: none !important;
+}
+.sheet > button {
+  width: min(100%, 360px);
+  align-self: center;
+}
+
+.sheet {
+  min-height: 100%;
+  justify-content: center;
+}
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#wallet {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 6;
+  padding: 10px 16px;
+  background: var(--card);
+  text-align: center;
+  font-weight: 700;
+  white-space: pre;
+}
+main {
+  padding-top: 60px;
+}
+#menu {
+  padding-top: 60px;
+}
